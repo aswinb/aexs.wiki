@@ -34,3 +34,8 @@ If we define $\delta p_i = p_i(x + \delta) - p_i(x) $, we can ask \textbf{is} $\
 
 We will instead turn to examples. Take the MNIST dataset of handwritten digits depicted as images with 28x28 pixels and a simple neural network that classifies these images with reasonable accuracy. Below is an example of an adversarial example for such a network together with a plot of the probabilities as the size of the perturbation is varied. 
 
+
+![](https://github.com/aswinb/ml/blob/main/FGM-example1.png)
+
+
+![](https://github.com/aswinb/ml/blob/main/PGD-FGM-example6.png)
