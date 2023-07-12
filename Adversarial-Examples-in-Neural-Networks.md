@@ -1,11 +1,11 @@
 
-The idea behind this blog post is to introduce the pheonomenon of ``adversarial examples'' (AEXs) in various artificial neural networks. While the phenomenon can be studied broadly as a problem of robustness/stability in any neural network, we will confine ourselves to those neural networks that perform classifications. In particular, we will pay attention to networks used in image classification problems. 
+The idea behind this blog post is to introduce the pheonomenon of _adversarial examples_ (AEXs) in various artificial neural networks. While the phenomenon can be studied broadly as a problem of robustness/stability in any neural network, we will confine ourselves to those neural networks that perform classifications. In particular, we will pay attention to networks used in image classification problems. 
 
 While there has been extraordinary progress in the development of various neural network architectures for specialized tasks, training techniques etc, there remain several phenomena about neural networks that are still in the realm of unexplained/not fully understood. The phenomenon of AEXs seem to be one of those. This is an active area of research and in a future post, I hope to delve into some of the proposals for how to think about these conceptually. But, for a first pass, we will try to understand what constitutes an AEX. 
 
 # What is an adversarial example ?
 
-Let us choose to embed our data of interest (images) in an ambient manifold $\mathcal{M} \simeq \mathbb{R}^D$. Say we are working with greyscale images of size $x \times y$ pixels where each pixel's intensity is encoded in a positive real number. So, $\mathcal{M} = (\mathbb{R}_+)^{xy}$.  Now, assume we are interested in classification of objects in the subspace of ``natural images'' $\mathcal{I}$. The definition of $\mathcal{I}$ is somewhat vague : It is the set of images to which we humans assign some meaning.  
+Let us choose to embed our data of interest (images) in an ambient manifold $\mathcal{M} \simeq \mathbb{R}^D$. Say we are working with greyscale images of size $x \times y$ pixels where each pixel's intensity is encoded in a positive real number. So, $\mathcal{M} = (\mathbb{R}_+)^{xy}$.  Now, assume we are interested in classification of objects in the subspace of "natural images'' $\mathcal{I}$. The definition of $\mathcal{I}$ is somewhat vague : It is the set of images to which we humans assign some meaning.  
  It would be fascinating to know the exact geometry of $\mathcal{I}$ but this seems difficult. But, it seems reasonable to assume that $\mathcal{I}$ is a manifold of much smaller dimension than $\mathcal{M}$. We take the training data $\mathcal{D}$ to be a finite set of images chosen at random from the subspace $\mathcal{I}$. 
  
  Let us assume that there are non-intersecting regions in $\mathcal{I}$ that are labelled by class names $C_i$, $i=1,\ldots n$. The goal of the classification problem is to determine if some given image $x$ belongs in one of these classes $C_i$. 
@@ -14,7 +14,7 @@ Let us choose to embed our data of interest (images) in an ambient manifold $\ma
 
 $\mathcal{N} (w_a \mid x ) = p_i $
 
-where $p_i$ denotes the probability that the vector $x$ lies in class $C_i$ for $i=1,\ldots,n$. We define $p_0 $ to be the probability, according to the NN, that $x \in \overline{\mathcal{I}} := \mathcal{M} \setminus \mathcal{I}$.    
+where $p_i$ denotes the probability that the vector $x$ lies in class $C_i$ for $i=1,\ldots,n$. We define $p_0$ to be the probability, according to the neural network, that $x \in \overline{\mathcal{I}} := \mathcal{M} \setminus \mathcal{I}$.    
 
 Let us define 
 
