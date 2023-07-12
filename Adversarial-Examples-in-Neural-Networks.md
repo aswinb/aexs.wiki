@@ -51,7 +51,7 @@ Note that it is entirely possible that two different methods of creating adversa
 
 ![](https://github.com/aswinb/ml/blob/main/PGD-FGM-example6.png)
 
-To create and play with more such examples, it is convenient to use some existing python packages like cleverhans. This is available for Tensorflow, Pytorch or JAX. There is an accompanying Jupyter notebook (using Tensorflow) in which adversarial examples are created in a step-by-step fashion.  The above images were created using this notebook. 
+To create and play with more such examples, it is convenient to use some existing python packages like cleverhans. This is available for Tensorflow, Pytorch or JAX. There is an [accompanying Jupyter notebook](https://github.com/aswinb/ml/blob/main/adversarial_examples_notebook.ipynb) (using Tensorflow) in which adversarial examples are created in a step-by-step fashion.  The above images were created using this notebook. 
 
 # General Features
 
