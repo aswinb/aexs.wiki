@@ -37,5 +37,26 @@ We will instead turn to examples. Take the MNIST dataset of handwritten digits d
 
 ![](https://github.com/aswinb/ml/blob/main/FGM-example1.png)
 
+In Fig (a), we see that the trained model is correctly classifying the image as a ``2''. But, the model evaluates the perturbed image in Fig (b) to be a ``9''.  The perturbed image does not really look like a ``9'', a human would mostly likely still classify it as a ``2''. That said, the perturbation (depicted in Fig(c)) is \textit{not random}. It was picked to exploit a weakness of the trained model. The algorithm used to generate the above example is the Fast Gradient Sign Method (FGM) of  Goodfellow et al.
+
+# Generating AEXs
+
+There are various strategies available for generating AEXs. 
+
+The general idea is to pick a fixed test image $x$ and use the model $\mathcal{N}$ to learn how its loss function behaves in the neighbourhood of $x \in \mathcal{M}$. Find a direction in $\mathcal{M}$ along which the loss function is likely to change drastically, pick a $\delta$ in that direction and then pertub $x \rightarrow x + \delta$ till you have $C_i(x + \delta) \neq C_i (x)$ i.e. the model changes the classification label.
+
+The different algorithms differ in terms of how they find the direction of $\delta$. They also differ depending on whether they are targeted/non-targeted, white-box/black-box etc. But, we will not delve into these in this blog post. We will just note that the algorithm used above is a white-box, non-targeted attact but it can be black-boxed and made targeted if needed. 
+
+Note that it is entirely possible that two different methods of creating adversarial images produce two different perturbations $\delta_1, \delta_2$ for which $C_i(x+\delta_1) \neq C_i(x + \delta_2)$.  In the example below, the model assigns two different labels to the adversarial examples generated through Fast Gradient Sign Method (FGM) and Projected Gradient Descent (PGD). 
 
 ![](https://github.com/aswinb/ml/blob/main/PGD-FGM-example6.png)
+
+To create and play with more such examples, it is convenient to use some existing python packages like cleverhans. This is available for Tensorflow, Pytorch or JAX. There is an accompanying Jupyter notebook (using Tensorflow) in which adversarial examples are created in a step-by-step fashion.  The above images were created using this notebook. 
+
+# General Features
+
+While a general theory explaning AEXs seems to be work-in-progress at the moment (there are many proposals ... ), it appears that the following features seem to be common to all cases where AEXs occur : 
+
+ * They are fairly generic in the sense that most popular image classification networks admit AEXs. In other words, these are not rare/hard-to-find.
+ * Algorithms to create adversarial examples seem to work in a way that is agnostic to details of the neural network atleast when one is considering the popularly used networks for image classification. 
+ *  The only known systematic way to improve the classifier seems to be _adversarial training_ which involves adding some adversarial examples to the training set. What exactly happens during adversarial training is worth a close look.  How many such adversarial examples do you need to add to the training set ? How do you measure improvement ? I will devote the next blog post to discussing some of these issues. 
