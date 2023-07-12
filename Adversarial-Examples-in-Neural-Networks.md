@@ -20,24 +20,24 @@ Let us define
 
 $p_i(x) := \mathcal{N} (w_a \mid x ) $
 
-Let us say have computed $p_i(x)$ for some particular test image using the trained network. Now, consider a "small" perturbation to $x \rightarrow x + \delta$ where $\delta $ is a perturbation image that is "small" in a suitable sense. 
+Let us say have computed $p_i(x)$ for some particular test image using the trained network. Now, consider a "small" perturbation to $x \rightarrow x + \delta$ where $\delta$ is a perturbation image that is "small" in a suitable sense. 
 
 We can now ask 
 
 $p_i(x + \delta) = ? $
 
-If we define $\delta p_i = p_i(x + \delta) - p_i(x) $, we can ask \textbf{is} $\mathbf{\delta p}$ \textbf{small} ?
+If we define $\delta p_i = p_i(x + \delta) - p_i(x) $, we can ask **is** $\mathbf{\delta p}$ **small** ?
 
-**Adversarial examples** : These are perturbed images of the form $x + \delta$ for $\delta$ being small in some chosen metric* such that $\delta p_i$ is very large. The $\delta p_i$ is so large that the network believes that $x + \delta$ is a different class from $x$ : $C_i(x + \delta) \neq C_i (x) $ ! 
+**Adversarial examples** : These are perturbed images of the form $x + \delta$ for $\delta$ being small in some chosen metric* such that $\delta p_i$ is very large. The $\delta p_i$ is so large that the network believes that $x + \delta$ is a different class from $x$. We have $C_i(x + \delta) \neq C_i (x)$ ! 
 
-(*) _Choice of metric_ : The choice of a metric on $\mathcal{N}$ to evaluate when two images are ``close" or when a perturbation $\delta$ is small is a tricky issue. We do not know what the ``natural'' metric on $\mathcal{I}$ is. There are various imperfect but useful substitutes. Some of the common ones that are used in algorithms are the $L_1,L_2, L_{\infty}$ norms on matrices. Other choices involve information theoretic measures like entropy. Assumptions about the geometry of $\mathcal{N}$ and the choice of the metric on $\mathcal{N}$ are important things to think about if we want to develop a conceptual understanding of why AEXs exist. But, that is for a later blog post. 
+(*) _Choice of metric_ : The choice of a metric on $\mathcal{N}$ to evaluate when two images are "close" or when a perturbation $\delta$ is small is a tricky issue. We do not know what the "natural'' metric on $\mathcal{I}$ is. There are various imperfect but useful substitutes. Some of the common ones that are used in algorithms are the $L_1,L_2, L_{\infty}$ norms on matrices. Other choices involve information theoretic measures like entropy. Assumptions about the geometry of $\mathcal{N}$ and the choice of the metric on $\mathcal{N}$ are important things to think about if we want to develop a conceptual understanding of why AEXs exist. But, that is for a later blog post. 
 
 We will instead turn to examples. Take the MNIST dataset of handwritten digits depicted as images with 28x28 pixels and a simple neural network that classifies these images with reasonable accuracy. Below is an example of an adversarial example for such a network together with a plot of the probabilities as the size of the perturbation is varied. 
 
 
 ![](https://github.com/aswinb/ml/blob/main/FGM-example1.png)
 
-In Fig (a), we see that the trained model is correctly classifying the image as a ``2''. But, the model evaluates the perturbed image in Fig (b) to be a ``9''.  The perturbed image does not really look like a ``9'', a human would mostly likely still classify it as a ``2''. That said, the perturbation (depicted in Fig(c)) is \textit{not random}. It was picked to exploit a weakness of the trained model. The algorithm used to generate the above example is the Fast Gradient Sign Method (FGM) of  Goodfellow et al.
+In Fig (a), we see that the trained model is correctly classifying the image as a "2''. But, the model evaluates the perturbed image in Fig (b) to be a "9''.  The perturbed image does not really look like a "9'', a human would mostly likely still classify it as a "2''. That said, the perturbation (depicted in Fig(c)) is _not random_. It was picked to exploit a weakness of the trained model. The algorithm used to generate the above example is the Fast Gradient Sign Method (FGM) of  Goodfellow et al.
 
 # Generating AEXs
 
