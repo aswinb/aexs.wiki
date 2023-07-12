@@ -13,3 +13,11 @@ Let us choose to embed our data of interest (images) in an ambient manifold $\ma
  A neural network $\mathcal{N}(w_i \mid x)$ is trained using the images in $\mathcal{D}$. The weights $w_i$ are determined during training and $x \in \mathcal{M}$ is an arbitrary test datum. We can think of the trained network as a function on $\mathcal{M}$ that outputs a probability vector $p_i$, $i=0,\ldots,n$ 
 
 $\mathcal{N} (w_a \mid x ) = p_i $
+
+where $p_i$ denotes the probability that the vector $x$ lies in class $C_i$ for $i=1,\ldots,n$. We define $p_0 $ to be the probability, according to the NN, that $x \in \overline{\mathcal{I}} := \mathcal{M} \setminus \mathcal{I}$.    
+
+Let us define 
+
+\begin{equation}
+p_i(x) := \mathcal{N} (w_a \mid x ) 
+\end{equation}
