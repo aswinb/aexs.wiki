@@ -37,7 +37,7 @@ We will instead turn to examples. Take the MNIST dataset of handwritten digits d
 
 ![](https://github.com/aswinb/ml/blob/main/FGM-example1.png)
 
-In Fig (a), we see that the trained model is correctly classifying the image as a "2''. But, the model evaluates the perturbed image in Fig (b) to be a "9''.  The perturbed image does not really look like a "9'', a human would mostly likely still classify it as a "2''. That said, the perturbation (depicted in Fig(c)) is _not random_. It was picked to exploit a weakness of the trained model. The algorithm used to generate the above example is the Fast Gradient Sign Method (FGM) of  Goodfellow et al.
+In Fig (a), we see that the trained model is correctly classifying the image as a "2''. But, the model evaluates the perturbed image in Fig (b) to be a "9''.  The perturbed image does not really look like a "9'', a human would mostly likely still classify it as a "2''. That said, the perturbation (depicted in Fig(c)) is _not random_. It was picked to exploit a weakness of the trained model. The algorithm used to generate the above example is the Fast Gradient Sign Method (FGM) of  [Goodfellow et al](https://arxiv.org/abs/1412.6572).
 
 # Generating AEXs
 
@@ -55,7 +55,7 @@ To create and play with more such examples, it is convenient to use some existin
 
 # General Features
 
-While a general theory explaning AEXs seems to be work-in-progress at the moment (there are many proposals ... ), it appears that the following features seem to be common to all cases where AEXs occur : 
+While a general theory explaning AEXs seems to be work-in-progress at the moment (there are many proposals, too many to list here), it appears that the following features seem to be common to all cases where AEXs occur : 
 
  * They are fairly generic in the sense that most popular image classification networks admit AEXs. In other words, these are not rare/hard-to-find.
  * Algorithms to create adversarial examples seem to work in a way that is agnostic to details of the neural network atleast when one is considering the popularly used networks for image classification. 
