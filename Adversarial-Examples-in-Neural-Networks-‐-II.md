@@ -27,7 +27,7 @@ Let us run a few more epochs of adversarial training to make sure this is not so
 
 So, we do see this pattern continuing here. 
 
-In fact, this is an empirical observation that has been made widely in the literature : There appears to be a trade-off between _accuracy_ (on clean/original test images) and _robustness_  (on adversarial test images).  
+In fact, this is an empirical observation that has been made widely in the literature : There appears to be a certain trade-off between _accuracy_ (on clean/original test images) and _robustness_  (on adversarial test images).  
 
 Let us pause for a moment and think about what this means. A priori (ie before we train the classifier), there should be no difference (from the point of view of the network) between what humans would call a "clean" image and an "adversarial image". But, after a few epochs of traditional training, the network seems to have developed differing responses to these two categories.  
 
