@@ -49,7 +49,7 @@ I will document here the kind of accuracy figures that one gets after a few roun
 
 After one round : 
 
-* > test acc on clean examples (%): 51.555 \\
+* > test acc on clean examples (%): 51.555 
 * > test acc on FGM adversarial examples (%): 6.970
 
 After three rounds : 
