@@ -39,7 +39,7 @@ Some have argued that this accuracy vs robustness trade-off is inevitable and is
 
 **Counter training - A surprising observation!** 
 
- To close off this post, I will note a fascinating observation due to [Ilyas et al](https://arxiv.org/abs/1905.02175)] about adversarial examples. Roughly speaking, they do the following : 
+ To close off this post, I will note a fascinating observation due to [Ilyas et al](https://arxiv.org/abs/1905.02175) about adversarial examples. Roughly speaking, they do the following : 
 
   1. Train a first model in the traditional way and general adversarial examples for this. Let us call this model $\mathcal{N}_1$. Check that the model is not robust to the adversarial perturbations. 
   2. Now, take a second model (which has not been trained with any data) and train it with the adversarial data of the first model. In other words, the training data for the second model $\mathcal{D}_2$ consists _only_ of pairs $(a(x),\mathcal{N}_1(x))$ where $x$ in image in the clean training data $\mathcal{D}_1$. 
