@@ -1,3 +1,5 @@
+## Adversarial Training 
+
 In this post, I will pick up things from where I left off in [part 1](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks) where I discussed what constitutes an adversarial example and some simple examples in the context of a classifier network for the MNIST dataset. The existence of these AEXs seems troubling if your intended application requires your network to be robust. So, a natural questions is what can be done to make an image classifier robust to adversarial perturbations ? 
 
 There has been a lot of work on the subject with various groups proposing defense and attack mechanisms. Check this review article for a summary. One of the important takeaways is that, for the class of classifiers in question, the only systematic method that improves adversarial robustness is _adversarial training_. This involves adding a few data points to the collection training data $\mathcal{D} \subset \mathcal{M}$ that consist of pairs $(a(x),y)$ where $a(x)$ is an adversarial perturbation of a training image $x$ and $y$ is the original label in the training set corresponding to the unperturbed image $x$. 
