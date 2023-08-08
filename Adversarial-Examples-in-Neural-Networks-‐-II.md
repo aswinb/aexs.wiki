@@ -47,14 +47,22 @@ This suggests even the perturbed label from the first model $\mathcal{N}_1(x)$ c
 
 I will document here the kind of accuracy figures that one gets after a few rounds of _counter training_ 
 
-> test acc on clean examples (%): 51.555 \\
-> test acc on FGM adversarial examples (%): 6.970
+After one round : 
 
->test acc on clean examples (%): 66.373
->test acc on FGM adversarial examples (%): 5.690
+* > test acc on clean examples (%): 51.555 \\
+* > test acc on FGM adversarial examples (%): 6.970
 
-> test acc on clean examples (%): 81.265
-> test acc on FGM adversarial examples (%): 6.242
+After three rounds : 
 
-> test acc on clean examples (%): 83.396
-> test acc on FGM adversarial examples (%): 7.331
+* >test acc on clean examples (%): 66.373
+* >test acc on FGM adversarial examples (%): 5.690
+
+After eight rounds : 
+
+* > test acc on clean examples (%): 81.265
+* > test acc on FGM adversarial examples (%): 6.242
+
+After ten rounds : 
+
+* > test acc on clean examples (%): 83.396
+* > test acc on FGM adversarial examples (%): 7.331
