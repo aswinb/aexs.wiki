@@ -26,6 +26,19 @@ Let us run a few more epochs of adversarial training to make sure this is not so
 * > test acc on clean examples (%): 98.610
 * > test acc on FGM adversarial examples (%): 91.260
 
+Let us also compute the accuracy on PGD examples after four rounds of adversarial training with FGM examples : 
+
+* > test acc on PGD adversarial examples (%): 49.590
+
+The accuracy on PGD examples has improved but not quite as much as was the case with FGM examples. 
+
+Let us now try one round of adversarial training with PGD examples (this takes substantially longer as PGD takes much longer than FGM). The metrics after four rounds of FGM AT and one round of PGD AT turn out to be : 
+
+* >
+* >
+* >
+
+
 ## Accuracy vs Robustness ? 
 
 From the performance metrics computed after adversarial training, we do see a pattern of reducing accuracy on clean test examples.
