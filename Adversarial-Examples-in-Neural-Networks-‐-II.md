@@ -92,4 +92,4 @@ We see that the performance on the clean test images have improved with every ad
 
 The authors go on to hypothesize that the image classifiers learn both _robust_ and _non-robust_ features from training data. While adversarial perturbation obscures the robust features, it still has some non-robust features (not obvious to the human eye) from which the network still learns enough to do a more than decent job with the test images. 
 
-[Shamir et al](https://arxiv.org/abs/2106.10151) have proposed a theoretical framework called the _dimpled manifold model_ which attempts to explain this and other surprising properties of adversarial examples. I hope to tackle this and some further aspects of AEXs in subsequent posts. 
+[Shamir et al](https://arxiv.org/abs/2106.10151) have also proposed a theoretical framework called the _dimpled manifold model_ which attempts to explain this and other surprising properties of adversarial examples. I hope to tackle this and some further aspects of AEXs in subsequent posts. 
