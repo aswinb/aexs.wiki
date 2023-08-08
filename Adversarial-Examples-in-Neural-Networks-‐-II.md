@@ -1,24 +1,28 @@
-In this post, I will pick up things from where I left off in [part 1](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks) where I discussed what constitutes an adversarial example and some simple examples in the context of a classifier network for the MNIST dataset. The existence of these AEXs seems troubling if your intended application requires your network to be robust. So, what can be done to improve the robustness of an image classifier to adversarial perturbations ? 
+In this post, I will pick up things from where I left off in [part 1](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks) where I discussed what constitutes an adversarial example and some simple examples in the context of a classifier network for the MNIST dataset. The existence of these AEXs seems troubling if your intended application requires your network to be robust. So, a natural questions is what can be done to make an image classifier robust to adversarial perturbations ? 
 
-There has been a lot of work on the subject with various groups proposing defense and attack mechanisms. One important takeaway is that that, for the class of classifiers in question, the only systematic method that improves adversarial robustness is _adversarial training_. This involves adding a few data points to the collection training data $\mathcal{D} \subset \mathcal{M}$ that consist of pairs $(a(x),y)$ where $a(x)$ is an adversarial perturbation of a training image $x$ and $y$ is the label for the unperturbed image $x$. 
+There has been a lot of work on the subject with various groups proposing defense and attack mechanisms. Check this review article for a summary. One of the important takeaways is that, for the class of classifiers in question, the only systematic method that improves adversarial robustness is _adversarial training_. This involves adding a few data points to the collection training data $\mathcal{D} \subset \mathcal{M}$ that consist of pairs $(a(x),y)$ where $a(x)$ is an adversarial perturbation of a training image $x$ and $y$ is the original label in the training set corresponding to the unperturbed image $x$. 
 
 
 One can, ofcourse, go ahead and do this for every training image $x$ and then re-train the model with these data points. This is called _adversarial training_ . The hope is that this would improve the robustness of the model. Let us go ahead and do one epoch of adversarial training on our digit classifier from part 1 and then check its performance on adversarial perturbations. 
 
 First, let us note here the performance of the model after six epochs of usual training : 
 
-* > test acc on clean examples (%): 98.860
-* >  test acc on FGM adversarial examples (%): 19.020
+* > test acc on clean examples (%): 98.920
+* >  test acc on FGM adversarial examples (%): 17.250
 
 
-And now, we perform one epoch of adversarial training. After this, the performance metrics are :
+And now, we perform two epochs of adversarial training. After this, the performance metrics are :
+
+* > test acc on clean examples (%): 98.683
+* > test acc on FGM adversarial examples (%): 64.803
 
 
+As expected, we see that the model is now more robust ie it is harder for the FGM to fool the model. But, notice that the performance of the model on the clean test images has degraded a tiny bit.
 
+Let us run a few more epochs of adversarial training to make sure this is not some kind of accident. 
 
-As expected, we see that the model is now more robust ie it is harder for the FGM to fool the model. BUT, notice that the performance of the model on the "clean" test images has degraded! 
-
-Let us run one more epoch of adversarial training to make sure this is not some kind of accident. 
+* >
+* >
 
 
 So, we do see this pattern continuing here. 
@@ -66,3 +70,5 @@ After ten rounds :
 
 * > test acc on clean examples (%): 83.396
 * > test acc on FGM adversarial examples (%): 7.331
+
+We see that the performance on the clean test images have improved with every additional round of counter training. With ten rounds of counter training, we are getting an accuracy of 83% on the clean test set. Not as much as usual training but this is still quite surprising since we might have, justifiably, not expected counter training to improve the second model _at all_. 
