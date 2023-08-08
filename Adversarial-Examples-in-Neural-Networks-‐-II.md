@@ -74,4 +74,4 @@ After ten rounds :
 * > test acc on clean examples (%): 83.396
 * > test acc on FGM adversarial examples (%): 7.331
 
-We see that the performance on the clean test images have improved with every additional round of counter training. With ten rounds of counter training, we are getting an accuracy of 83% on the clean test set. Not as much as usual training but this is still quite surprising since we might have, justifiably, not expected counter training to improve the second model _at all_. 
+We see that the performance on the clean test images have improved with every additional round of counter training. With ten rounds of counter training, we are getting an accuracy of 83% on the clean test set. Not as much as usual training but this is still quite surprising since we might not have expected counter training to improve the second model _at all_. 
