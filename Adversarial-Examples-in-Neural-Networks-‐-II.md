@@ -59,12 +59,12 @@ Some (like [Tsipras et al](https://arxiv.org/abs/1805.12152)) have argued that t
  To close off this post, I will note a fascinating observation due to [Ilyas et al](https://arxiv.org/abs/1905.02175) about adversarial examples. Roughly speaking, they do the following : 
 
   1. Train a first model in the traditional way and general adversarial examples for this. Let us call this model $\mathcal{N}_1$. Check that the model is not robust to the adversarial perturbations. 
-  2. Now, take a second model (which has not been trained with any data) and train it with the adversarial data of the first model. In other words, the training data for the second model $\mathcal{D}_2$ consists _only_ of pairs $(a(x),\mathcal{N}_1(x))$ where $x$ in image in the clean training data $\mathcal{D}_1$. 
+  2. Now, take a second model (which has not been trained with any data) and train it with the adversarial data of the first model. In other words, the training data for the second model $\mathcal{D}_2$ consists _only_ of pairs $(a(x),\mathcal{N}_1(x))$ where $x$ in image in the clean training data $\mathcal{D}_1$. Let us call this step _counter training_ to differentiate if from adversarial training. 
   3. Test the second model $\mathcal{N}$ on both test images and adversarial versions of test images. 
 
-Now, a priori, you might not expect the above training to do anything useful with the second model. But, here is the surprise. [Ilyas et al] find that that the training step 2 (which I will call _counter training_  to differentiate it from adversarial training) actually improves the second model's performance on the clean test images !  
+Now, a priori, you might not expect the above training to do anything useful with the second model. But, here is the surprise. The authors find that that the counter training actually _improves_ the second model's performance on the clean test images !  
 
-This suggests even the perturbed label from the first model $\mathcal{N}_1(x)$ carries enough information to improve the second model. Now, the degree of accuracy reached through _counter training_ remains lower than the kind of accuracy you can achieve by just using the clean training data. To get an idea, you can use the accompanying Python notebook to perform counter training in the case of the MNIST dataset. 
+This suggests that the perturbed label from the first model $\mathcal{N}_1(x)$ carries enough information to improve the second model even while being wrong almost 80% of the time!  Now, the degree of accuracy reached through _counter training_ remains lower than the kind of accuracy you can achieve by just using the clean training data. To get an idea, you can use the accompanying Python notebook to perform counter training in the case of the MNIST dataset. 
 
 I will document here the kind of accuracy figures that one gets after a few rounds of _counter training_ 
 
