@@ -1,6 +1,6 @@
 ## Adversarial Training 
 
-In this post, I will pick up things from where I left off in [part 1](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks) where I discussed what constitutes an adversarial example and some simple examples in the context of a classifier network for the MNIST dataset. The existence of these AEXs seems troubling if your intended application requires your network to be robust. So, a natural questions is what can be done to make an image classifier robust to adversarial perturbations ? 
+In this post, we will pick up things from [part 1](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks) where we discussed what constitutes an adversarial example and some simple examples in the context of a classifier network for the MNIST dataset. The existence of these AEXs seems troubling if your intended application requires your network to be robust. So, a natural question is what can be done to make an image classifier robust to adversarial perturbations ? 
 
 There has been a lot of work on the subject with various groups proposing defense and attack mechanisms. Check this review article for a summary. One of the important takeaways is that, for the class of classifiers in question, the only systematic method that improves adversarial robustness is _adversarial training_. This involves adding a few data points to the collection training data $\mathcal{D} \subset \mathcal{M}$ that consist of pairs $(a(x),y)$ where $a(x)$ is an adversarial perturbation of a training image $x$ and $y$ is the original label in the training set corresponding to the unperturbed image $x$. 
 
@@ -34,10 +34,11 @@ The accuracy on PGD examples has improved but not quite as much as was the case 
 
 Let us now try one round of adversarial training with PGD examples (this takes substantially longer as PGD takes much longer than FGM). The metrics after four rounds of FGM AT and one round of PGD AT turn out to be : 
 
-* >
-* >
-* >
+* > test acc on clean examples (%): 97.716
+* > test acc on FGM adversarial examples (%): 76.304
+* > test acc on PGD adversarial examples (%): 70.455
 
+We see that the accuracy on clean examples has dropped a bit more while robustness against PGD AEXs has improved while the robustness to FGM AEXs has fallen. One can improve robustness to both methods by a few more rounds of training (one can use the same notebook from part 1 while re-running the training step with `adv_train=True` )
 
 ## Accuracy vs Robustness ? 
 
