@@ -30,10 +30,6 @@ Let us pause for a moment and think about what this means. A priori (ie before w
 
 Some have argued that this accuracy vs robustness trade-off is inevitable and is something we have to live with.  There are also arguments that certain choices that are are often made during training are potentially culpable. If the latter view is correct, then we might hope that robust classifiers exist (generically) and a modified training regime might land us on a more robust classifier. 
 
-**Measuring Progress**
-
-
-
 
 **A surprising observation!** 
 
