@@ -89,3 +89,7 @@ After ten rounds :
 * > test acc on FGM adversarial examples (%): 7.331
 
 We see that the performance on the clean test images have improved with every additional round of counter training. With ten rounds of counter training, we are getting an accuracy of 83% on the clean test set. Not as much as usual training but this is still quite surprising since we might not have expected counter training to improve the second model _at all_. 
+
+The authors go on to hypothesize that the image classifiers learn both _robust_ and _non-robust_ features from training data. While adversarial perturbation obscures the robust features, it still has some non-robust features (not obvious to the human eye) from which the network still learns enough to do a more than decent job with the test images. 
+
+[Shamir et al](https://arxiv.org/abs/2106.10151) have proposed a theoretical framework called the _dimpled manifold model_ which attempts to explain these surprising properties of adversarial examples. I hope to tackle this and some further aspects of AEXs in subsequent posts. 
