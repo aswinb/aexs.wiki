@@ -60,3 +60,5 @@ While a general theory explaning AEXs seems to be work-in-progress at the moment
  * They are fairly generic in the sense that most popular image classification networks admit AEXs. In other words, these are not rare/hard-to-find.
  * Algorithms to create adversarial examples seem to work in a way that is agnostic to details of the neural network atleast when one is considering the popularly used networks for image classification. 
  *  The only known systematic way to improve the classifier seems to be _adversarial training_ which involves adding some adversarial examples to the training set. What exactly happens during adversarial training is worth a close look.  How many such adversarial examples do you need to add to the training set ? How do you measure improvement ? I will devote the next blog post to discussing some of these issues. 
+
+ ([Part 2](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks-%E2%80%90-II)) 
