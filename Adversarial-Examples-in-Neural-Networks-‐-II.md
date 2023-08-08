@@ -7,6 +7,8 @@ One can, ofcourse, go ahead and do this for every training image $x$ and then re
 
 First, let us note here the performance of the model after six epochs of usual training : 
 
+>  test acc on clean examples (%): 98.860
+>  test acc on FGM adversarial examples (%): 19.020
 
 
 And now, we perform one epoch of adversarial training. After this, the performance metrics are :
@@ -35,6 +37,26 @@ Some have argued that this accuracy vs robustness trade-off is inevitable and is
 
 **A surprising observation!** 
 
- 
+ To close off this post, I will note a fascinating observation due to [Ilyas et al] about adversarial examples. Roughly speaking, they do the following : 
 
+  1. Train a first model in the traditional way and general adversarial examples for this. Let us call this model $\mathcal{N}_1$. Check that the model is not robust to the adversarial perturbations. 
+  2. Now, take a second model (which has not been trained with any data) and train it with the adversarial data of the first model. In other words, the training data for the second model $\mathcal{D}_2$ consists _only_ of pairs $(a(x),\mathcal{N}_1(x))$ where $x$ in image in the clean training data $\mathcal{D}_1$. 
+  3. Test the second model $\mathcal{N}$ on both test images and adversarial versions of test images. 
 
+Now, a priori, you might not expect the above training to do anything useful with the second model. But, here is the surprise. [Ilyas et al] find that that the training step 2 (which I will call _counter training_  to differentiate it from adversarial training) actually improves the second model's performance on the clean test images !  
+
+This suggests even the perturbed label from the first model $\mathcal{N}_1(x)$ carries enough information to improve the second model. Now, the degree of accuracy reached through _counter training_ remains lower than the kind of accuracy you can achieve by just using the clean training data. To get an idea, you can use the accompanying Python notebook to perform counter training in the case of the MNIST dataset. 
+
+I will document here the kind of accuracy figures that one gets after a few rounds of _counter training_ 
+
+> test acc on clean examples (%): 51.555
+> test acc on FGM adversarial examples (%): 6.970
+
+>test acc on clean examples (%): 66.373
+>test acc on FGM adversarial examples (%): 5.690
+
+> test acc on clean examples (%): 81.265
+> test acc on FGM adversarial examples (%): 6.242
+
+> test acc on clean examples (%): 83.396
+> test acc on FGM adversarial examples (%): 7.331
