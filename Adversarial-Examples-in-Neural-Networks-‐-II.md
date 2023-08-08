@@ -13,7 +13,7 @@ First, let us note here the performance of the model after six epochs of usual t
 * >  test acc on FGM adversarial examples (%): 17.250
 
 
-And now, we perform two epochs of adversarial training. After this, the performance metrics are :
+And now, we perform two epochs of adversarial training using FGM AEXs. After this, the performance metrics are :
 
 * > test acc on clean examples (%): 98.683
 * > test acc on FGM adversarial examples (%): 64.803
@@ -26,8 +26,9 @@ Let us run a few more epochs of adversarial training to make sure this is not so
 * > test acc on clean examples (%): 98.610
 * > test acc on FGM adversarial examples (%): 91.260
 
+## Accuracy vs Robustness ? 
 
-So, even if small, we do see this pattern continuing here. 
+From the performance metrics computed after adversarial training, we do see a pattern of reducing accuracy on clean test examples.
 
 This is an empirical observation that has been made widely in the literature : There appears to be a certain trade-off between _accuracy_ (on clean/original test images) and _robustness_  (on adversarial test images).  
 
