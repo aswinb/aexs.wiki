@@ -60,7 +60,7 @@ Next, I will note a fascinating observation due to [Ilyas et al](https://arxiv.o
 
   1. Train a first model in the traditional way and general adversarial examples for this. Let us call this model $\mathcal{N}_1$. Check that the model is not robust to the adversarial perturbations. 
   2. Now, take a second model (which has not been trained with any data) and train it with the adversarial data of the first model. In other words, the training data for the second model $\mathcal{D}_2$ consists _only_ of pairs $(a(x),\mathcal{N}_1(x))$ where $x$ in image in the clean training data $\mathcal{D}_1$. Let us call this step _counter training_ to differentiate if from adversarial training. 
-  3. Test the second model $\mathcal{N}$ on both test images and adversarial versions of test images. 
+  3. Test the second model $\mathcal{N}_2$ on both test images and adversarial versions of test images. 
 
 Now, a priori, you might not expect the above training to do anything useful with the second model. But, here is the surprise. The authors find that that the counter training actually _improves_ the second model's performance on the clean test images !  
 
@@ -90,6 +90,6 @@ After ten rounds :
 
 We see that the performance on the clean test images have improved with every additional round of counter training. With ten rounds of counter training, we are getting an accuracy of 83% on the clean test set. Not as much as usual training but this is still quite surprising since we might not have expected counter training to improve the second model _at all_. 
 
-The authors go on to hypothesize that the image classifiers learn both _robust_ and _non-robust_ features from training data. While adversarial perturbation obscures the robust features, it still has some non-robust features (not obvious to the human eye) from which the network still learns enough to do a more than decent job with the test images. 
+The authors go on to hypothesize that the image classifiers learn both _robust_ and _non-robust_ features from training data. While adversarial perturbation obscures the robust features, it still has some non-robust features (not obvious to the human eye) from which the network $\mathcal{N}_2$ is able to learn enough to do a more than decent job with the test images. 
 
 [Shamir et al](https://arxiv.org/abs/2106.10151) have also proposed a theoretical framework called the _dimpled manifold model_ which attempts to explain this and other surprising properties of adversarial examples. I hope to tackle this and some further aspects of AEXs in subsequent posts. 
