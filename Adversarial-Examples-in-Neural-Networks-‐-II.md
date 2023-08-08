@@ -1,17 +1,19 @@
 In this post, I will pick up things from where I left off in [part 1](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks) where I discussed what constitutes an adversarial example and some simple examples in the context of a classifier network for the MNIST dataset. The existence of these AEXs seems troubling if your intended application requires your network to be robust. So, what can be done to improve the robustness of an image classifier to adversarial perturbations ? 
 
-There has been a lot of work on the subject with various groups proposing defense and attack mechanisms. One important takeaway appears to be that, for the class of classifiers in question, the only systematic method that improves adversarial robustness is _adversarial training_. This involves adding a few data points to the collection training data $\mathcal{D} \subset \mathcal{M}$ that consist of pairs $(a(x),y)$ where $a(x)$ is an adversarial perturbation of a training image $x$ and $y$ is the label for the unperturbed image $x$. 
+There has been a lot of work on the subject with various groups proposing defense and attack mechanisms. One important takeaway is that that, for the class of classifiers in question, the only systematic method that improves adversarial robustness is _adversarial training_. This involves adding a few data points to the collection training data $\mathcal{D} \subset \mathcal{M}$ that consist of pairs $(a(x),y)$ where $a(x)$ is an adversarial perturbation of a training image $x$ and $y$ is the label for the unperturbed image $x$. 
 
 
-One can, ofcourse, go ahead and do this for every training image $x$ and then re-train the model with these data points. This is called _adversarial training_ . The hope is that this would improve the robustness of the model. Let us go ahead and do one epoch of adversarial training on our digit classifier and then check its performance on adversarial perturbations. 
+One can, ofcourse, go ahead and do this for every training image $x$ and then re-train the model with these data points. This is called _adversarial training_ . The hope is that this would improve the robustness of the model. Let us go ahead and do one epoch of adversarial training on our digit classifier from part 1 and then check its performance on adversarial perturbations. 
 
 First, let us note here the performance of the model after six epochs of usual training : 
 
->  test acc on clean examples (%): 98.860
->  test acc on FGM adversarial examples (%): 19.020
+* > test acc on clean examples (%): 98.860
+* >  test acc on FGM adversarial examples (%): 19.020
 
 
 And now, we perform one epoch of adversarial training. After this, the performance metrics are :
+
+
 
 
 As expected, we see that the model is now more robust ie it is harder for the FGM to fool the model. BUT, notice that the performance of the model on the "clean" test images has degraded! 
