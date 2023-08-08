@@ -1,0 +1,1 @@
+In this post, I will pick up things from where I left off in [part 1](https://github.com/aswinb/aexs/wiki/Adversarial-Examples-in-Neural-Networks). 
