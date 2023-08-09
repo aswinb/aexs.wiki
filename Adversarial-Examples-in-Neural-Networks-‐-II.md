@@ -22,14 +22,14 @@ And now, we perform two epochs of adversarial training using FGM AEXs. After thi
 
 As expected, we see that the model is now more robust ie it is harder for the FGM to fool the model. But, notice that the performance of the model on the clean test images has degraded a tiny bit.
 
-Let us run a few more epochs of adversarial training to make sure this is not some kind of accident. 
+Let us run a few more epochs of adversarial training to make sure this is not some kind of accident. After four epochs of FGM AT, we get 
 
 * > test acc on clean examples (%): 98.610
 * > test acc on FGM adversarial examples (%): 91.260
 
-The trend does seem to continue but the reduction in accuracy is quite small. Maybe we could live with this ? 
+Robustness to FGM examples has improved considerably and the trend with accuracy does seem to continue but the reduction in accuracy is quite small. Maybe we could live with this ? 
 
-Let us also compute the accuracy on PGD examples after four rounds of adversarial training with FGM examples : 
+To be sure, let us also compute the accuracy on PGD examples after four rounds of adversarial training with FGM examples : 
 
 * > test acc on PGD adversarial examples (%): 49.590
 
@@ -39,7 +39,9 @@ Instead of AT using FGM examples,  we could instead use PGD examples for trainin
 
 After six epochs of clean training and two epochs of PGD AT, we get the following performance metrics. 
 
-* 
+* > test acc on clean examples (%): 93.137
+* > test acc on FGM adversarial examples (%): 52.350
+* > test acc on PGD adversarial examples (%): 43.323
 
 We see that adversarial training using PGD examples seems to lead to a larger reduction in the accuracy on clean examples while improving robustness substantially for both methods of adversarial attacks. 
 
