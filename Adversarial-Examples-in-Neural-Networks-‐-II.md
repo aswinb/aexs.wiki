@@ -22,12 +22,22 @@ And now, we perform two epochs of adversarial training using FGM AEXs. After thi
 
 As expected, we see that the model is now more robust ie it is harder for the FGM to fool the model. But, notice that the performance of the model on the clean test images has degraded a tiny bit.
 
-Let us run a few more epochs of adversarial training to make sure this is not some kind of accident. After four epochs of FGM AT, we get 
+Even for the images where FGM continues to "fool" the model, one can see that the decision boundary has been shifted further away from the original image. Here is an example of the FGM example before adversarial training : 
+
+![](https://github.com/aswinb/aexs/blob/main/FGM-example9.png)
+
+and here is the same example after two rounds of adversarial training with FGM examples : 
+
+![](https://github.com/aswinb/aexs/blob/main/FGM-adv-trained9.png)
+
+We can clearly see that the decision boundary between a "5" (the correct label for the clean image) and a "3" (the perturbed label) has moved further away. One needs a larger perturbation to flip the label. 
+
+Let us run a few more epochs of adversarial training. After four epochs of FGM AT, we get the following metrics : 
 
 * > test acc on clean examples (%): 98.610
 * > test acc on FGM adversarial examples (%): 91.260
 
-Robustness to FGM examples has improved considerably and the trend with accuracy does seem to continue but the reduction in accuracy is quite small. Maybe we could live with this ? 
+Robustness to FGM examples has improved considerably and the trend with reduced accuracy does seem to continue but the reduction in accuracy is quite small. Maybe we could live with this ? 
 
 To be sure, let us also compute the accuracy on PGD examples after four rounds of adversarial training with FGM examples : 
 
