@@ -51,7 +51,7 @@ Let us pause for a moment and think about what this means. A priori (ie before w
  1. First, the training forces the network to change its decision boundaries such that they classify the clean images correctly. But, there is a caveat : These networks are not robust to adversarial perturbations. 
  2. Second, if we improve adversarial robustness with a few rounds of adversarial training, we do get improved robustness but the performance on "clean" images is degraded. 
 
-Some (like [Tsipras et al](https://arxiv.org/abs/1805.12152)) have argued that this accuracy vs robustness trade-off is inevitable and is something we have to live with.  There are also arguments in literature (like that of [Vardi et al](https://arxiv.org/abs/2202.04347)) that certain choices made during the training process are culpable. If the latter view is correct, then we might hope that robust classifiers exist and a modified training regime might land us on a more robust classifier. 
+Some (like [Tsipras et al](https://arxiv.org/abs/1805.12152)) have argued that this accuracy vs robustness trade-off is inevitable and is something we have to live with.  There are also arguments in literature (like that of [Vardi et al](https://arxiv.org/abs/2202.04347)) that certain choices made during the training process are culpable. If the latter view is correct, we might hope that robust classifiers that don't compromise on accuracy do exist and a modified training regime might land us on a more robust classifier. 
 
 
 ## Counter training - A surprising observation!
