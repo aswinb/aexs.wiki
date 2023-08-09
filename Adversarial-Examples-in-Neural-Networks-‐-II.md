@@ -30,7 +30,7 @@ and here is the same example after two rounds of adversarial training with FGM e
 
 ![](https://github.com/aswinb/aexs/blob/main/FGM-adv-trained9.png)
 
-We can clearly see that the decision boundary between a "5" (the correct label for the clean image) and a "3" (the perturbed label) has moved further away. One needs a larger perturbation to flip the label. One cal also see that the probability for the "5" is not falling off as rapidly as in the case before AT. This suggests that adversarial training _softens_ gradients of the class probabilities and possibly also of the loss function of the network. 
+We can clearly see that the decision boundary between a "5" (the correct label for the clean image) and a "3" (the perturbed label) has moved further away. One needs a larger perturbation to flip the label. One can also see that the probability for the "5" is not falling off as rapidly as in the case before AT. This suggests that adversarial training _softens_ gradients of the class probabilities and possibly also of the loss function of the network. 
 
 Let us run a few more epochs of adversarial training. After four epochs of FGM AT, we get the following metrics : 
 
