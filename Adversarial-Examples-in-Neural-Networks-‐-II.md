@@ -33,17 +33,13 @@ Let us also compute the accuracy on PGD examples after four rounds of adversaria
 
 The accuracy on PGD examples has improved but not quite as much as was the case with FGM examples. 
 
-Let us now try one round of adversarial training with PGD examples (this takes substantially longer as PGD takes much longer than FGM). The metrics after four rounds of FGM AT and one round of PGD AT turn out to be : 
+Instead of AT using FGM examples,  we could instead use PGD examples for training. Note that AEX generation via PGD takes much longer than FGM but yields perturbations that are "smaller" and more successful at fooling the classifier. 
 
-* > test acc on clean examples (%): 97.716
-* > test acc on FGM adversarial examples (%): 76.304
-* > test acc on PGD adversarial examples (%): 70.455
-
-We see that the accuracy on clean examples has dropped a bit more , robustness against PGD AEXs has improved while the robustness to FGM AEXs has fallen. One can improve robustness to both methods by a few more rounds of training.
-
-We could also try a single run of PGD adversarial training after six rounds of usual training (and no FGM AT). This yields the following performance metrics. 
+After six epochs of clean training and two epochs of PGD AT, we get the following performance metrics. 
 
 * 
+
+We see that adversarial training using PGD examples seems to lead to a larger reduction in the accuracy on clean examples while improving robustness substantially for both methods of adversarial attacks. 
 
 ## Accuracy vs Robustness ? 
 
