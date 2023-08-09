@@ -64,7 +64,7 @@ Some (like [Tsipras et al](https://arxiv.org/abs/1805.12152)) have argued that t
 Next, I will note a fascinating observation due to [Ilyas et al](https://arxiv.org/abs/1905.02175) about adversarial examples. Roughly speaking, they do the following : 
 
   1. Train a first model in the traditional way and general adversarial examples for this. Let us call this model $\mathcal{N}_1$. Check that the model is not robust to adversarial perturbations. 
-  2. Now, take a second model (which has not been trained with any data) and train it with the adversarial data of the first model. In other words, the training data for the second model $\mathcal{D}_2$ consists _only_ of pairs $(a(x),\mathcal{N}_1(x))$ where $x$ in image in the clean training data $\mathcal{D}_1$. Let us call this step _counter training_ to differentiate if from adversarial training. 
+  2. Now, take a second model (which has not been trained with any data) and train it with the adversarial data of the first model. In other words, the training data for the second model $\mathcal{D}_2$ consists _only_ of pairs $(a(x),\mathcal{N}_1(x))$ where $x$ in image in the clean training data $\mathcal{D}_1$. Let us call this step _counter training_ (since it will turn out to be counter-intuitive and) to differentiate it from adversarial training. 
   3. Test the second model $\mathcal{N}_2$ on both test images and adversarial versions of test images. 
 
 Now, a priori, you might not expect the above training to do anything useful with the second model. But, here is the surprise. The authors find that that the counter training actually _improves_ the second model's performance on the clean test images !  
