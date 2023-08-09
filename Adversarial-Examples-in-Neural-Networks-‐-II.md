@@ -13,7 +13,7 @@ First, let us note here the performance of the model after six epochs of usual t
 * >  test acc on FGM adversarial examples (%): 17.250
 
 
-And now, we perform two epochs of adversarial training using FGM AEXs. After this, the performance metrics are :
+And now, we perform two epochs of adversarial training using FGM AEXs. After this, the performance metrics are ([the notebook](https://github.com/aswinb/aexs/blob/main/adversarial_examples_notebook.ipynb) from part 1 can be used for adversarial training step by setting `adv_train=True` ) :
 
 * > test acc on clean examples (%): 98.683
 * > test acc on FGM adversarial examples (%): 64.803
@@ -38,7 +38,7 @@ Let us now try one round of adversarial training with PGD examples (this takes s
 * > test acc on FGM adversarial examples (%): 76.304
 * > test acc on PGD adversarial examples (%): 70.455
 
-We see that the accuracy on clean examples has dropped a bit more while robustness against PGD AEXs has improved while the robustness to FGM AEXs has fallen. One can improve robustness to both methods by a few more rounds of training (one can use the same notebook from part 1 while re-running the training step with `adv_train=True` )
+We see that the accuracy on clean examples has dropped a bit more while robustness against PGD AEXs has improved while the robustness to FGM AEXs has fallen. One can improve robustness to both methods by a few more rounds of training 
 
 ## Accuracy vs Robustness ? 
 
