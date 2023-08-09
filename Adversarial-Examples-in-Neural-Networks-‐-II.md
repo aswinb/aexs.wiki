@@ -27,6 +27,8 @@ Let us run a few more epochs of adversarial training to make sure this is not so
 * > test acc on clean examples (%): 98.610
 * > test acc on FGM adversarial examples (%): 91.260
 
+The trend does seem to continue but the reduction in accuracy is quite small. Maybe we could live with this ? 
+
 Let us also compute the accuracy on PGD examples after four rounds of adversarial training with FGM examples : 
 
 * > test acc on PGD adversarial examples (%): 49.590
@@ -41,11 +43,13 @@ After six epochs of clean training and two epochs of PGD AT, we get the followin
 
 We see that adversarial training using PGD examples seems to lead to a larger reduction in the accuracy on clean examples while improving robustness substantially for both methods of adversarial attacks. 
 
+So, it seems like defending against the stronger attack (PGD) forces the accuracy on clean test examples to drop more substantially. 
+
 ## Accuracy vs Robustness ? 
 
 From the performance metrics computed after adversarial training, we do see a pattern of reducing accuracy on clean test examples.
 
-This is an empirical observation that has been made widely in the literature : There appears to be a certain trade-off between _accuracy_ (on clean/original test images) and _robustness_  (on adversarial test images).  
+This empirical observation has been made widely in the literature. There appears to be a certain trade-off between _accuracy_ (on clean/original test images) and _robustness_  (on adversarial test images).  
 
 Let us pause for a moment and think about what this means. A priori (ie before we train the classifier), there should be no difference (from the point of view of the network) between what humans would call a "clean" image and an "adversarial image". But, after a few epochs of traditional training, the network seems to have developed differing responses to these two categories.  
 
