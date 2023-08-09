@@ -69,7 +69,7 @@ Next, I will note a fascinating observation due to [Ilyas et al](https://arxiv.o
 
 Now, a priori, you might not expect the above training to do anything useful with the second model. But, here is the surprise. The authors find that that the counter training actually _improves_ the second model's performance on the clean test images !  
 
-This suggests that the perturbed label from the first model $\mathcal{N}_1(x)$ carries enough information to improve the second model even while being wrong almost 80% of the time!  Now, the degree of accuracy reached through _counter training_ remains lower than the kind of accuracy you can achieve by just using the clean training data. To get an idea, you can use the accompanying Python notebook to perform counter training in the case of the MNIST dataset. 
+This suggests that the perturbed label from the first model $\mathcal{N}_1(x)$ carries enough information to improve the second model even while being wrong almost 80% of the time!  Now, the degree of accuracy reached through _counter training_ remains lower than the kind of accuracy you can achieve by just using the clean training data. To get an idea, you can use the [accompanying Python notebook](https://github.com/aswinb/aexs/blob/main/counter_training.ipynb) to perform counter training in the case of the MNIST dataset. 
 
 I will document here the kind of accuracy figures that one gets after a few rounds of _counter training_ 
 
