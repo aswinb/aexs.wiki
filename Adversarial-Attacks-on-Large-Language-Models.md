@@ -10,4 +10,4 @@ In a recent paper, it would seem that the authors present good evidence for this
 
 Their attacks were initially targeted at the Vicuna-7B and 13b Zheng models. They find that the attacks transfer quite well to the GPT family of models and less so to models like Claude. This difference in transferability is attributed to the fact that Vicuna is a distilled version of GPT. 
 
-
+As was noted in the previous two posts, theoretical understanding of adversarial examples even in the context of image classification is quite incomplete.  So, one must say that this is still early days when it comes to having a systematic understanding of _why_ these prompts evade 'alignment' strategies of text LLMs and what can be done to improve the LLMs and their alignment methods. 
